@@ -99,11 +99,13 @@
   /* The whole project row or card is the link: the name's link stretches over it, and the row answers on hover. */
   .more li, .card { position: relative; }
   .more h3 a::after, .card h3 a::after { content: ""; position: absolute; inset: 0; }
-  .more li { --lift: transparent; background: var(--lift); box-shadow: -12px 0 0 var(--lift), 12px 0 0 var(--lift); transition: background-color .2s, box-shadow .2s; }
+  .more li { isolation: isolate; transition: border-color .2s; }
+  .more li::before { content: ""; position: absolute; inset: 0 -14px; z-index: -1; border-radius: 12px; background: rgba(152, 160, 255, .07); opacity: 0; transition: opacity .2s; pointer-events: none; }
   .more li::after { content: "↗"; position: absolute; right: 0; top: 50%; translate: -6px -50%; color: var(--blue-soft); opacity: 0; transition: opacity .2s, translate .2s cubic-bezier(.23, 1, .32, 1); }
   .tile { transition: outline-color .2s; }
   @media (hover: hover) and (pointer: fine) {
-    .more li:hover { --lift: rgba(152, 160, 255, .07); }
+    .more li:hover::before { opacity: 1; }
+    .more li:hover, .more li:hover + li { border-top-color: transparent; }   /* the rules would cut through the rounded corners */
     .more li:hover::after { opacity: 1; translate: 0 -50%; }
     .more li:hover h3 a, .card:hover h3 a { color: var(--blue-soft); }
     .card:hover .tile { outline-color: rgba(255, 255, 255, .4); }
@@ -127,7 +129,7 @@
     nav.top a { font-size: .75rem; letter-spacing: .05em; }
   }
 
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } details ul, .more li, .more li::after, .tile { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } details ul, .more li, .more li::before, .more li::after, .tile { transition: none; } }
 
   footer { margin-top: clamp(88px, 12vw, 150px); }
   footer .art { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%); mask-image: linear-gradient(to bottom, transparent, #000 14%); }
